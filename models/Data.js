@@ -1,11 +1,15 @@
-// models/Data.js
 const mongoose = require('mongoose');
 
+// Schema for IoT Data
 const dataSchema = new mongoose.Schema({
-  deviceId: String,
-  temperature: Number,
-  humidity: Number,
-  timestamp: { type: Date, default: Date.now }
+  deviceId: { type: String, required: true },
+  temperature: { type: Number },
+  humidity: { type: Number },
+  timestamp: { type: Date, default: Date.now },
 });
 
-module.exports = mongoose.model('Data', dataSchema);
+const Data = mongoose.model('Data', dataSchema);
+module.exports = Data;
+
+
+
